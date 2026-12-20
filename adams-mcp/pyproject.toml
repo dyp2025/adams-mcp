@@ -1,0 +1,53 @@
+[project]
+name = "adams-mcp"
+version = "0.1.0"
+description = "MCP server that drives a live MSC Adams (View/Car) GUI session: process lifecycle, batched command execution with offline validation, solver jobs with evidence-based verdicts, and a layered dialog-interaction stack"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "dyp2025" }]
+keywords = ["adams", "mcp", "model-context-protocol", "cae", "multibody-dynamics", "automation", "agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.3,<3",
+]
+
+[project.scripts]
+adams-mcp = "server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = [
+    "bridge",
+    "carsummary",
+    "cmdcheck",
+    "cmdsearch",
+    "dialogctl",
+    "envelope",
+    "eventcheck",
+    "fnsearch",
+    "jobs",
+    "kbload",
+    "maccheck",
+    "modules",
+    "paths",
+    "preflight",
+    "pysearch",
+    "results",
+    "screenshot",
+    "server",
+    "session",
+]

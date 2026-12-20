@@ -1,0 +1,46 @@
+flowchart LR
+    classDef layer1 fill:#e1f5fe,stroke:#0288d1,stroke-width:2px
+    classDef layer2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef layer3 fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    classDef gov fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef gate fill:#ffcc80,stroke:#e65100,stroke-width:2px
+    classDef nodeDefault fill:#ffffff,stroke:#444,stroke-width:1px
+
+    subgraph L1["交互层"]
+        NL["自然语言对话 /<br/>需求文档输入"]:::nodeDefault
+    end
+
+    subgraph L2["智能层"]
+        LLM["LLM + Agent<br/>任务规划 · 工具调用"]:::nodeDefault
+        MCP["MCP 封装 Adams 工具集<br/>搜索 / 校验 / 执行 / 结果解析"]:::nodeDefault
+    end
+
+    subgraph L3["执行层"]
+        MOD["建模<br/>Adams View / Car<br/>零件 · 约束 · 载荷"]:::nodeDefault
+        SIM["仿真<br/>求解器 · 批处理"]:::nodeDefault
+        POST["后处理<br/>曲线 · 动画 · 数据导出"]:::nodeDefault
+    end
+
+    subgraph GOV["治理 · 知识供给"]
+        KB["知识库台账 + Skill"]:::nodeDefault
+        TPL["模型/模板库"]:::nodeDefault
+    end
+
+    APR{"人工审批<br/>destructive"}:::gate
+    LOG["操作留痕：记录 · 可追溯"]:::gov
+
+    NL --> LLM --> MCP
+    MCP -->|"建模 / 提交 / 提取（只读直通）"| MOD
+    MCP -->|"破坏性操作"| APR
+    APR -->|"放行"| MOD
+    MOD --> SIM --> POST
+    POST -.->|"结果反馈（MCP 解析）"| LLM
+    KB -.->|"知识注入"| LLM
+    MCP -.->|"模板复用"| TPL
+    MCP -.->|"留痕"| LOG
+    POST -.->|"留痕"| LOG
+
+    class L1 layer1
+    class L2 layer2
+    class L3 layer3
+    class GOV gov

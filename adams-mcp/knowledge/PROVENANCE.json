@@ -1,0 +1,39 @@
+{
+  "name": "adams_cmd",
+  "artifact": "knowledge/adams_cmd.json",
+  "generated_by": "tools/build_command_kb.py",
+  "inputs": [
+    {
+      "kind": "help",
+      "dir": "<ADAMS_HOME>/help/adams_view_cmd",
+      "pages": 1105,
+      "records": 1077,
+      "note": "View 核心命令；抽取脚本 tools/extract_help_commands.py"
+    },
+    {
+      "kind": "macro_dump",
+      "file": "<会话导出>/macros_all.txt",
+      "session": "Car 2024_1 会话导出",
+      "macros": 1874,
+      "note": "list_info macro macro_name=\"*\" brief=off 导出"
+    },
+    {
+      "kind": "macro_dump",
+      "file": "<会话导出>/macros_view.txt",
+      "session": "View 2024_1 会话导出",
+      "macros": 262,
+      "note": "同一命令；View 会话主要补插件命令"
+    }
+  ],
+  "counts": {
+    "commands": 2958,
+    "acar_commands": 1228,
+    "params": 19083,
+    "with_example": 967,
+    "help_only": 1077,
+    "macro_only": 1881,
+    "both": 5
+  },
+  "rebuild": "python tools/build_command_kb.py --dump <car dump> --dump <view dump> --out knowledge/adams_cmd.json",
+  "license_note": "example/format_raw 为 MSC 帮助原文摘录；宏正文未入库，只保留命令与参数结构。"
+}

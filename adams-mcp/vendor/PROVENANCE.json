@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-05T14:57:37+00:00",
+  "generated_by": "tools/vendor_from_vscode.py",
+  "upstream": {
+    "extension": "savvyanalyst.msc-adams",
+    "version": "2.3.1",
+    "directory": "C:\\Users\\<you>\\.vscode\\extensions\\savvyanalyst.msc-adams-2.3.1",
+    "repository": "https://github.com/bthornton191/adams_vscode",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2023 Ben Thornton"
+  },
+  "files": [
+    {
+      "source": "C:\\Users\\<you>\\.vscode\\extensions\\savvyanalyst.msc-adams-2.3.1\\resources\\adams_view_commands\\structured.json",
+      "destination": "vendor\\adams_view_commands\\structured.json",
+      "bytes": 214217,
+      "sha256": "094a7a999f9763de09cbd9d5a44b90e7fecc11602a8a4b3f68be17d0d2d50848",
+      "identical_to_source": true
+    },
+    {
+      "source": "C:\\Users\\<you>\\.vscode\\extensions\\savvyanalyst.msc-adams-2.3.1\\resources\\adams_view_commands\\argument_options.json",
+      "destination": "vendor\\adams_view_commands\\argument_options.json",
+      "bytes": 176761,
+      "sha256": "d526da7aef59cebe680881cadbaac767753944f33a71d6ae67d02c34d8a71adf",
+      "identical_to_source": true
+    },
+    {
+      "source": "C:\\Users\\<you>\\.vscode\\extensions\\savvyanalyst.msc-adams-2.3.1\\LICENSE.txt",
+      "destination": "vendor\\MSC-ADAMS-VSCODE-LICENSE.txt",
+      "bytes": 1090,
+      "sha256": "b10fe260635b9d05b264f4180cfbe95c6afe7150ab16aa362b18b2b7a5ba5a17",
+      "identical_to_source": true
+    }
+  ],
+  "note": "文件按字节原样复制，未做任何修改。许可证原文见 vendor/MSC-ADAMS-VSCODE-LICENSE.txt。"
+}

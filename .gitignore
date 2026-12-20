@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境与编辑器
+.venv/
+.vscode/
+
+# 个人配置（不进仓库）
+.mcp.json
+.mcp.json.disabled
+dsh-profile.patch.yml
+puppeteer-config.json
+
+# 第三方文档快照（MCP 协议规范，另见 docs/README 说明）
+docs/mcp-2026-07-28/
+docs/mcp-2026-07-28_zh/
+
+# 知识库数据文件：从本机 Adams 安装生成（见 adams-mcp/knowledge/README.md）
+adams-mcp/knowledge/adams_cmd.json
+adams-mcp/knowledge/adams_fn.json
+adams-mcp/knowledge/adamspy_api.json
+adams-mcp/knowledge/gui_menus.json
+
+# 真机验证脚本的临时输出
+adams-mcp/tests/_live_out/

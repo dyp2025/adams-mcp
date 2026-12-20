@@ -1,0 +1,119 @@
+{
+ "_说明": [
+  "type_map：按帮助里的原始类型说法全局归一（同一种说法会出现在很多命令里）。",
+  "commands：针对某一条命令的修正，抽取后叠加，重跑抽取不会丢。",
+  "每条都来自用户确认（👤），依据见 docs/adams-facts.md。"
+ ],
+ "type_map": {
+  "velocity": {
+   "kind": "real"
+  },
+  "angular_vel": {
+   "kind": "real"
+  },
+  "angular_velocity": {
+   "kind": "real"
+  },
+  "all_components": {
+   "kind": "enum",
+   "options": [
+    "fm",
+    "fx",
+    "fy",
+    "fz",
+    "tm",
+    "tx",
+    "ty",
+    "tz"
+   ]
+  },
+  "gse_flag": {
+   "kind": "enum"
+  },
+  "coordinate_component": {
+   "kind": "enum",
+   "options": [
+    "X_COMPONENT",
+    "Y_COMPONENT",
+    "Z_COMPONENT",
+    "MAG_COMPONENT",
+    "R_COMPONENT",
+    "RHO_COMPONENT",
+    "THETA_COMPONENT",
+    "PHI_COMPONENT"
+   ]
+  },
+  "exact_coordinates": {
+   "kind": "enum",
+   "options": [
+    "x",
+    "y",
+    "z",
+    "psi",
+    "theta",
+    "phi",
+    "none",
+    "all"
+   ]
+  },
+  "display_frame": {
+   "kind": "enum",
+   "options": [
+    "model_input",
+    "equilibrium",
+    "contact",
+    "forward",
+    "backward"
+   ]
+  },
+  "model_name": {
+   "kind": "object"
+  },
+  "array_name": {
+   "kind": "object"
+  },
+  "select existing marker/point": {
+   "kind": "object"
+  },
+  "file name": {
+   "kind": "string"
+  },
+  "real value": {
+   "kind": "real"
+  },
+  "boolean(yes/no)": {
+   "kind": "bool"
+  },
+  "enable_friction": {
+   "kind": "bool"
+  },
+  "real,real,real": {
+   "kind": "tuple",
+   "arity": 3
+  },
+  "matrix of 3 values": {
+   "kind": "tuple",
+   "arity": 3
+  }
+ },
+ "commands": [
+  {
+   "keywords": [
+    "defaults",
+    "plt_attributes"
+   ],
+   "add_param": {
+    "name": "legend_border_color",
+    "kind": "object"
+   },
+   "note": "帮助没写类型；用户确认是颜色名（数据库对象），取值很多，不做枚举校验"
+  }
+ ],
+ "notes": {
+  "acar analysis suspension": "【路由门禁·先选装配层级】悬架级分析必须作用在悬架 testrig 装配上。首选共享库自带装配：adams_open(module=\"car\", model=\"mdids://acar_shared/assemblies.tbl/mdi_front_vehicle.asy\")（前悬架）或 mdi_rear_vehicle.asy（后悬架），提交时 assembly=.mdi_front_vehicle。不要对整车装配（如 MDI_Demo_Vehicle.asy）提交这一族：宏会触发交互式自动组装（弹 Question/SELECT OBJECT 需人工确认），但命令行下其它子系统仍留在装配里，导出的 .adm 会引用断裂的 marker 而求解失败（2026_2 实测）。已知失败模式：① output_prefix 已有同名产物时 Adams 弹覆盖询问，无人值守默认 No，分析静默中止且无新产物（DIALOG_PENDING）——先清理旧产物或换前缀；② 整车装配直接跑这一族会静平衡失败。整车级分析请走 acar analysis full_vehicle 族。",
+  "acar analysis full_vehicle": "整车级分析，用在整车装配模型上；悬架子系统请用 analysis suspension 族。",
+  "acar analysis full_vehicle impulse_steer submit": "整车级脉冲转向分析（2024_1，MDI_Demo_Vehicle 实测）。必填参数 road_data_file 不可漏：缺它时 adams_submit 会 state=failed/code=MACRO_PROMPT（Enter road_data_file required），而当前静态 validate 可能仍报 clean；请主动写入带双引号的 RDF 路径，例如 road_data_file=\"mdids://acar_shared/roads.tbl/2d_flat.rdf\"。转向输入 steering_input=torque 时，maximum_steer_value 按模型合力矩单位解释（该模型 mm/N → N·mm；10 N·m 要写10000，写10只是10 N·mm=0.01 N·m，响应几乎为零）。不确定时按用户意图选 steering_input=angle 或 torque，并在首轮 .msg 的 steering demand/control_values 核对回显；angle 45 在该模型表示45°（0.785398 rad）。",
+  "acar files assembly open": "assembly_name 必须是带引号的 mdids://…/X.asy URI（或真实 .asy 路径），例如 assembly_name=\"mdids://acar_shared/assemblies.tbl/MDI_Demo_Vehicle.asy\"。裸模型名（如 MDI_Demo_Vehicle）会被解析成 ./MDI_Demo_Vehicle 并报 The assembly file was not found（2024_1 实测）。更优先用 adams_open(module=\"car\", model=\"mdids://…/X.asy\") 让工具生成打开命令。",
+  "acar files template open": "template_name 必须是带引号的 mdids://…/X.tpl URI（或真实 .tpl 路径），例如 mdids://acar_shared/templates.tbl/_trailing_arm.tpl。裸模型名不是有效输入；优先用 adams_open(module=\"car\", mode=\"template\", model=\"mdids://…/X.tpl\")。"
+ }
+}

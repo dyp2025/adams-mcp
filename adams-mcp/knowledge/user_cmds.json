@@ -1,0 +1,12 @@
+{
+  "_说明": [
+    "用户层命令库：加载时叠加到 adams_cmd.json 之上（kbload.merged_commands），",
+    "独立于抽取产物——重建/换版本都不会碰这个文件。",
+    "patch：修复既有命令里不确定的参数（按命令关键字路径定位，覆盖参数规格）。",
+    "commands：用户宏实现的新命令（由 tools/import_user_macros.py 生成，建议不要手改生成条目）。",
+    "信任等级：user 层取值域校验判 warning，永不判 error（宁可不拦，不可误报）。",
+    "事实依据：docs/adams-facts.md 第 121~124 条。"
+  ],
+  "patch": [],
+  "commands": []
+}

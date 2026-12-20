@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "adams": {
+      "command": "C:\\path\\to\\adams-mcp\\.venv\\Scripts\\python.exe",
+      "args": [
+        "C:\\path\\to\\adams-mcp\\server.py"
+      ],
+      "cwd": "C:\\path\\to\\adams-mcp",
+      "env": {
+        "ADAMS_MDI": "C:\\MSC.Software\\Adams\\2024_1\\common\\mdi.bat"
+      }
+    }
+  }
+}
